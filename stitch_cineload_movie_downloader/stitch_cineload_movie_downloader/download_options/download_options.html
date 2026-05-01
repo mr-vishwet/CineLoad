@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-surface-gradient {
+            background: linear-gradient(180deg, rgba(13, 13, 15, 0.8) 0%, rgba(13, 13, 15, 1) 100%);
+        }
+        .amber-glow {
+            box-shadow: 0 0 20px rgba(245, 166, 35, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#835500",
+                        "outline": "#9f8e7a",
+                        "on-primary-container": "#644000",
+                        "on-secondary-fixed-variant": "#45474b",
+                        "on-surface": "#e5e1e4",
+                        "on-tertiary-container": "#004d6a",
+                        "inverse-on-surface": "#303032",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-container-low": "#1b1b1d",
+                        "tertiary-container": "#3ac2ff",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "secondary-fixed-dim": "#c6c6cb",
+                        "primary": "#ffc880",
+                        "on-primary-fixed-variant": "#633f00",
+                        "on-primary-fixed": "#291800",
+                        "primary-fixed-dim": "#ffb955",
+                        "on-secondary": "#2e3034",
+                        "surface": "#131315",
+                        "inverse-surface": "#e5e1e4",
+                        "on-primary": "#452b00",
+                        "secondary-container": "#45474b",
+                        "on-error": "#690005",
+                        "primary-fixed": "#ffddb4",
+                        "surface-tint": "#ffb955",
+                        "primary-container": "#f5a623",
+                        "on-tertiary": "#00344a",
+                        "secondary": "#c6c6cb",
+                        "on-surface-variant": "#d7c3ae",
+                        "error": "#ffb4ab",
+                        "background": "#131315",
+                        "outline-variant": "#524534",
+                        "error-container": "#93000a",
+                        "surface-container": "#1f1f21",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-dim": "#131315",
+                        "tertiary": "#9bd9ff",
+                        "surface-container-high": "#2a2a2c",
+                        "surface-variant": "#353437",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e5e1e4",
+                        "surface-container-highest": "#353437",
+                        "surface-bright": "#39393b",
+                        "tertiary-fixed-dim": "#7cd0ff",
+                        "on-secondary-container": "#b4b5ba",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-secondary-fixed": "#1a1c1f",
+                        "secondary-fixed": "#e2e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "8px",
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "h3": ["Outfit"],
+                        "h1": ["Outfit"],
+                        "h2": ["Outfit"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#0D0D0F] text-on-surface font-body-md min-h-screen flex flex-col items-center justify-end">
+<!-- Background Simulation (PlayIMDb Content) -->
+<div class="fixed inset-0 z-0 overflow-hidden opacity-40">
+<img class="w-full h-full object-cover blur-sm" data-alt="A cinematic wide shot of a classic prison courtyard during a rainy evening, captured with high-contrast noir lighting. The scene features deep indigo and charcoal tones with sharp highlights on puddles and wet stone. The atmosphere is somber, dramatic, and immersive, reflecting a high-end cinematic production quality with a dark, sophisticated palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVbAQLS-AZr_9uCn8VVlM2Kmn7jgcuYGm5EK1JZOpzKb95Tk1O24WhqOaiPMbFxIuKfflfZGuwMtRl8YSH8QMCOxvpt9cXQ27XNaHGa8OwlIPPX7rbkAqDqUVOikrT8sGyriE1kCmO1BalmMhfblAXbGGnuGlClln28N1dct14OW2Ftt_K0a6GWwJbY07QYANorHeTh67rZqwGJhm1IRkCPeJUF0PjA4FYWAycQ-1KfDy1dJOr_IzLOHZcAJQV0XawpTXm_bRuV7VC"/>
+</div>
+<!-- Top App Bar (Mockup behind overlay) -->
+<header class="bg-[#0D0D0F] dark:bg-[#0D0D0F] text-[#F5A623] dark:text-[#F5A623] fixed top-0 left-0 w-full z-10 border-b border-white/5 shadow-lg shadow-black/40 flex justify-between items-center px-6 py-4">
+<div class="font-['Outfit'] text-lg font-bold tracking-tight text-xl font-black text-[#F5A623] tracking-tighter flex items-center gap-2">
+<span class="material-symbols-outlined">movie_filter</span>
+<span>CineLoad</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined hover:opacity-80 transition-opacity active:scale-95 transition-transform">settings</span>
+</div>
+</header>
+<!-- Bottom Sheet Backdrop Overlay -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-20"></div>
+<!-- Download Options Bottom Sheet (4A) -->
+<div class="relative z-30 w-full max-w-lg bg-[#1C1C1F] rounded-t-[20px] shadow-2xl overflow-hidden pb-margin flex flex-col">
+<!-- Handle -->
+<div class="w-full flex justify-center py-sm">
+<div class="w-10 h-1 rounded-full bg-white/20"></div>
+</div>
+<!-- Header -->
+<div class="px-margin pt-base pb-lg flex items-start gap-md">
+<div class="relative w-16 h-24 flex-shrink-0 overflow-hidden rounded-lg shadow-md border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A close-up of a vintage movie poster for a classic drama, featuring a silhouette of a man looking up towards a single beam of light in a dark prison cell. The color palette is composed of moody blues, deep blacks, and warm amber highlights. The lighting is cinematic and dramatic, emphasizing themes of hope and redemption in a high-fidelity, high-contrast visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC7q1zTgXCCSz35eA7EogiTx8uBm31CgDE-IaNbQlBOQrhoVi11MZ9ojL16HIV6-C_AB2bYql97xcXo8aRC4cpgkym_RsutWw1kNspsYbYz66LGA2zgIA4b2DHA2h1GeAP0Ff8BpVLm54qVKA38WWsP1ysKPH2ArP0WA0dgFwWEOOcPR97S8iV81-Jsy3ABrMZnxjLUYOZ9LB7OHelEF_w79zRQZBUWBzHFscoRxxiOq3TRRkx6v1mimSwPL5_Owq5kenuqhZ9hNl3"/>
+</div>
+<div class="flex flex-col gap-xs pt-xs">
+<h1 class="font-h2 text-h2 text-on-surface leading-tight">The Shawshank Redemption</h1>
+<div class="flex items-center gap-sm">
+<span class="bg-white/5 border border-white/10 px-xs py-[2px] rounded-sm font-label-sm text-label-sm text-[#F5A623]">1994</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Drama</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2h 22m</span>
+</div>
+</div>
+</div>
+<!-- Quality Selection -->
+<div class="px-margin mb-xl">
+<h3 class="font-h3 text-h3 mb-md text-on-surface">Download Quality</h3>
+<div class="grid grid-cols-3 gap-md">
+<!-- Quality Card 1 -->
+<div class="bg-surface border border-white/5 rounded-xl p-md flex flex-col items-center justify-center gap-xs hover:border-white/20 transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">sd</span>
+<span class="font-label-md text-label-md text-on-surface">480p</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">~850 MB</span>
+</div>
+<!-- Quality Card 2 (Selected) -->
+<div class="bg-surface-container-high border-2 border-[#F5A623] rounded-xl p-md flex flex-col items-center justify-center gap-xs cursor-pointer amber-glow relative">
+<div class="absolute -top-2 right-2 bg-[#F5A623] text-black font-label-sm text-[9px] px-sm py-[2px] rounded-full font-bold uppercase tracking-wider shadow-md">Best</div>
+<span class="material-symbols-outlined text-[#F5A623]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface">1080p</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">~2.4 GB</span>
+</div>
+<!-- Quality Card 3 -->
+<div class="bg-surface border border-white/5 rounded-xl p-md flex flex-col items-center justify-center gap-xs hover:border-white/20 transition-all cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">4k</span>
+<span class="font-label-md text-label-md text-on-surface">4K UHD</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">~12.8 GB</span>
+</div>
+</div>
+</div>
+<!-- Language Selection -->
+<div class="mb-xl">
+<h3 class="px-margin font-h3 text-h3 mb-md text-on-surface">Audio Language</h3>
+<div class="flex overflow-x-auto gap-sm px-margin pb-xs no-scrollbar">
+<!-- Selected Chip -->
+<div class="flex-shrink-0 bg-primary-container text-on-primary-container font-label-md text-label-md px-lg py-sm rounded-full border border-[#F5A623]/20 cursor-pointer">
+                    English
+                </div>
+<!-- Regular Chip -->
+<div class="flex-shrink-0 bg-white/5 border border-white/10 text-on-surface-variant font-label-md text-label-md px-lg py-sm rounded-full hover:bg-white/10 transition-colors cursor-pointer">
+                    Hindi
+                </div>
+<div class="flex-shrink-0 bg-white/5 border border-white/10 text-on-surface-variant font-label-md text-label-md px-lg py-sm rounded-full hover:bg-white/10 transition-colors cursor-pointer">
+                    Tamil
+                </div>
+<div class="flex-shrink-0 bg-white/5 border border-white/10 text-on-surface-variant font-label-md text-label-md px-lg py-sm rounded-full hover:bg-white/10 transition-colors cursor-pointer">
+                    Spanish
+                </div>
+<div class="flex-shrink-0 bg-white/5 border border-white/10 text-on-surface-variant font-label-md text-label-md px-lg py-sm rounded-full hover:bg-white/10 transition-colors cursor-pointer">
+                    French
+                </div>
+</div>
+</div>
+<!-- Server Row -->
+<div class="px-margin mb-xl">
+<h3 class="font-h3 text-h3 mb-md text-on-surface">Preferred Server</h3>
+<div class="flex gap-md">
+<div class="flex-1 flex items-center justify-center gap-sm bg-white/5 border border-white/10 py-md rounded-xl cursor-pointer hover:border-[#F5A623]/30 transition-all group">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-[#F5A623]">Server 1</span>
+</div>
+<div class="flex-1 flex items-center justify-center gap-sm bg-white/5 border border-white/10 py-md rounded-xl cursor-pointer hover:border-[#F5A623]/30 transition-all group">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-[#F5A623]">Server 2</span>
+</div>
+</div>
+</div>
+<!-- Download CTA -->
+<div class="px-margin">
+<button class="w-full bg-primary-container hover:opacity-90 active:scale-[0.98] transition-all py-lg rounded-xl flex items-center justify-center gap-md shadow-lg shadow-black/40 group">
+<span class="material-symbols-outlined text-black group-hover:translate-y-1 transition-transform" style="font-variation-settings: 'wght' 700;">download</span>
+<span class="text-black font-label-md text-body-md font-bold uppercase tracking-widest">Download · 1080p · English</span>
+</button>
+<p class="text-center mt-md font-body-sm text-[12px] text-on-surface-variant opacity-60">Estimated download time: 4m 20s (Fast fiber)</p>
+</div>
+</div>
+<!-- Bottom Navigation Bar (Contextual State) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#141416]/95 backdrop-blur-md dark:bg-[#141416]/95 border-t border-white/5 shadow-[0_-4px_20px_rgba(0,0,0,0.5)] rounded-t-xl flex justify-around items-center px-4 py-3 pb-safe">
+<a class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#F5A623] transition-colors duration-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download_for_offline</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Downloads</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">History</span>
+</a>
+</nav>
+</body></html>

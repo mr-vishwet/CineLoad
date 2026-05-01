@@ -1,0 +1,680 @@
+PROJECT_CONTEXT.TXT
+===================
+
+1) PRODUCT NAME
+CineLoad
+
+2) PRODUCT GOAL
+A cross-platform Flutter app for discovering a title, opening its IMDb page,
+switching to a play-appended source page, detecting downloadable media, and
+downloading movies or series with professional progress tracking.
+
+3) PRIMARY USER FLOW
+1. User opens the app.
+2. User searches for a movie or series title.
+3. App opens the IMDb search/browser experience.
+4. User selects the intended title page.
+5. App exposes an action to open the transformed play-appended page.
+6. App scans the loaded page for media sources, resolutions, languages,
+   seasons, and episodes.
+7. User chooses:
+   - movie quality/language
+   - single episode
+   - full season
+   - random multi-episode selection across seasons
+8. User chooses output mode:
+   - single file for one episode/movie
+   - .zip for multi-item batch
+   - direct folder download for multi-item batch
+9. Download begins and appears in Downloads.
+10. Completed items move to History.
+
+4) SUPPORTED PLATFORMS
+- Android
+- iOS
+- Web
+- macOS
+- Windows
+- Linux
+
+5) PLATFORM STRATEGY
+
+ANDROID / iOS
+- Full in-app browsing experience.
+- Embedded browser adapter.
+- Native-style permissions and filesystem support.
+- Background downloads with progress, pause, resume, retry.
+
+DESKTOP (macOS / Windows / Linux)
+- Shared desktop UI.
+- Same downloader domain contract.
+- Browser implementation hidden behind adapter.
+- Window-resizable responsive layout.
+
+WEB
+- Search, history, settings, and selection flow supported.
+- Download implementation uses browser download behavior.
+- Avoid assuming native background-task parity with mobile/desktop.
+- Web-specific code behind a platform adapter.
+
+6) ARCHITECTURE STYLE
+MVP + modular feature folders + thin domain/data split.
+
+CORE RULE
+- View     => renders UI and forwards actions only.
+- Presenter => owns screen state and orchestration.
+- Repository => hides source details.
+- Adapter  => handles platform-specific behavior.
+
+7) MVP RULES
+
+VIEW
+- Pure UI only.
+- No business logic.
+- No direct network calls.
+- No filesystem logic.
+- No parsing logic.
+- Calls presenter methods only.
+
+PRESENTER
+- Owns immutable UI state.
+- Handles user actions.
+- Calls repositories/use cases.
+- Maps results to view state.
+- Handles loading, retry, validation, empty, and error states.
+
+MODEL
+- Domain entities, DTOs, response models, request models, view models.
+
+REPOSITORY
+- Abstracts data source origin.
+- One contract, many implementations.
+
+SERVICE / ADAPTER
+- Browser adapter
+- Download adapter
+- Media scan adapter
+- File path adapter
+- Permissions adapter
+- Archive/zip adapter
+
+8) NON-NEGOTIABLE DEVELOPMENT RULES
+- Every feature stays isolated.
+- No god files.
+- No business logic inside widgets.
+- No direct plugin calls from pages.
+- Every plugin interaction goes through a service/adapter.
+- Every presenter exposes a single immutable state object.
+- Use platform checks only inside adapters, never inside page widgets.
+- Keep entities, DTOs, and UI models separate.
+- Unit tests for presenters and repositories.
+- Widget tests for major screens.
+- Integration tests for core flows.
+- Every long-running task must expose progress and cancel support.
+- Every destructive action must have confirmation.
+- All downloads should be resumable where platform support exists.
+
+9) RECOMMENDED STATE MANAGEMENT
+Use one consistent pattern app-wide.
+
+Recommended:
+- Riverpod for DI and state exposure.
+- Presenter classes for screen orchestration.
+- Immutable state objects per feature.
+
+MAPPING
+- View/Page/Sheet   = UI layer
+- Presenter         = screen coordinator
+- PresenterState    = immutable state
+- Repository/Service = implementation layer
+
+10) ROOT FOLDER STRUCTURE
+
+lib/
+  app/
+    app.dart
+    bootstrap.dart
+    env/
+      app_env.dart
+      app_flavor.dart
+      platform_capabilities.dart
+    routing/
+      app_router.dart
+      route_names.dart
+      route_guards.dart
+    theme/
+      app_colors.dart
+      app_spacing.dart
+      app_radius.dart
+      app_typography.dart
+      app_shadows.dart
+      app_theme.dart
+    localization/
+      l10n.dart
+      strings_en.dart
+      strings_*.dart
+
+  core/
+    constants/
+      app_constants.dart
+      download_constants.dart
+      browser_constants.dart
+      file_constants.dart
+    errors/
+      app_exception.dart
+      failure.dart
+      error_mapper.dart
+    utils/
+      logger.dart
+      debouncer.dart
+      throttler.dart
+      file_name_sanitizer.dart
+      size_formatter.dart
+      duration_formatter.dart
+      platform_utils.dart
+      url_transformer.dart
+    network/
+      http_client.dart
+      interceptors/
+      connectivity_service.dart
+    storage/
+      local_storage.dart
+      secure_storage.dart
+      preferences_service.dart
+    platform/
+      browser/
+        browser_adapter.dart
+        mobile_browser_adapter.dart
+        desktop_browser_adapter.dart
+        web_browser_adapter.dart
+      downloader/
+        download_adapter.dart
+        native_download_adapter.dart
+        web_download_adapter.dart
+      filesystem/
+        file_system_adapter.dart
+        native_file_system_adapter.dart
+        web_file_system_adapter.dart
+      archive/
+        archive_adapter.dart
+        native_archive_adapter.dart
+      permissions/
+        permissions_adapter.dart
+        native_permissions_adapter.dart
+    common/
+      models/
+      entities/
+      enums/
+    testing/
+      fake_data.dart
+      mocks.dart
+      test_helpers.dart
+
+  common_widgets/
+    buttons/
+      primary_button.dart
+      secondary_button.dart
+      icon_action_button.dart
+      segmented_toggle.dart
+    cards/
+      app_card.dart
+      media_card.dart
+      download_card.dart
+      season_card.dart
+    inputs/
+      app_search_field.dart
+      app_text_field.dart
+      chip_selector.dart
+    feedback/
+      app_toast.dart
+      app_snackbar.dart
+      app_dialog.dart
+      loading_overlay.dart
+      shimmer_box.dart
+      empty_state.dart
+    layout/
+      app_scaffold.dart
+      app_app_bar.dart
+      bottom_nav_shell.dart
+      responsive_container.dart
+      section_header.dart
+    browser/
+      browser_toolbar.dart
+      browser_tab_strip.dart
+      webview_loader.dart
+      browser_fab.dart
+    media/
+      poster_image.dart
+      metadata_row.dart
+      quality_card.dart
+      language_chip.dart
+      episode_tile.dart
+    progress/
+      progress_bar.dart
+      speed_eta_row.dart
+      grouped_download_progress.dart
+
+  features/
+    home/
+      data/
+      domain/
+      presentation/
+        views/
+          home_page.dart
+        presenters/
+          home_presenter.dart
+          home_state.dart
+        widgets/
+          explore_imdb_card.dart
+          quick_category_row.dart
+          home_search_header.dart
+
+    search/
+      data/
+      domain/
+      presentation/
+
+    browser/
+      data/
+      domain/
+      presentation/
+        views/
+          imdb_browser_page.dart
+          play_browser_page.dart
+        presenters/
+          imdb_browser_presenter.dart
+          play_browser_presenter.dart
+          browser_state.dart
+          tab_state.dart
+        widgets/
+          imdb_preview_sheet.dart
+          browser_url_bar.dart
+          browser_loading_bar.dart
+          scan_overlay.dart
+
+    media_scan/
+      data/
+      domain/
+      presentation/
+
+    movie_download/
+      data/
+      domain/
+      presentation/
+
+    series_download/
+      data/
+      domain/
+      presentation/
+        views/
+          series_download_sheet.dart
+        presenters/
+          series_download_presenter.dart
+          series_download_state.dart
+          selection_summary_builder.dart
+        widgets/
+          season_section.dart
+          episode_row.dart
+          format_selector.dart
+          season_bulk_action_row.dart
+          sticky_download_bar.dart
+
+    downloads/
+      data/
+      domain/
+      presentation/
+        views/
+          downloads_page.dart
+        presenters/
+          downloads_presenter.dart
+          downloads_state.dart
+        widgets/
+          active_download_card.dart
+          grouped_series_download_card.dart
+          completed_download_card.dart
+          failed_download_card.dart
+
+    history/
+      data/
+      domain/
+      presentation/
+        views/
+          history_page.dart
+        presenters/
+          history_presenter.dart
+          history_state.dart
+        widgets/
+          history_item_tile.dart
+          history_series_group.dart
+
+    settings/
+      data/
+      domain/
+      presentation/
+        views/
+          settings_page.dart
+        presenters/
+          settings_presenter.dart
+          settings_state.dart
+        widgets/
+          settings_section.dart
+          settings_row.dart
+          storage_usage_card.dart
+
+  models/
+    shared_view_models/
+
+  main.dart
+
+test/
+  unit/
+    presenters/
+    repositories/
+    services/
+    utils/
+  widget/
+    home/
+    browser/
+    downloads/
+    history/
+  integration/
+    search_to_browser_test.dart
+    browser_to_scan_test.dart
+    movie_download_test.dart
+    series_batch_download_test.dart
+
+assets/
+  fonts/
+  icons/
+  images/
+  animations/
+  mock/
+
+11) FEATURE BOUNDARIES
+HOME       => app shell, search, quick categories, IMDb preview
+SEARCH     => query history, suggestions, recent terms
+BROWSER    => IMDb browser, play browser, tabs, URL interception
+MEDIA_SCAN => parse media candidates, qualities, languages, seasons/episodes
+MOVIE_DOWNLOAD  => movie quality/language selection and file generation
+SERIES_DOWNLOAD => season/episode selection, random multi-select, zip/folder
+DOWNLOADS  => active queue, pause/resume/cancel, grouped batch progress
+HISTORY    => completed/failed, re-download, remove, group by series
+SETTINGS   => default quality/language, storage path, Wi-Fi, concurrency
+
+12) COMMON COMPONENT RULE
+If a widget is reused in 2+ places -> move it to common_widgets/
+If a widget is feature-specific   -> keep it inside the feature
+
+13) NAMING CONVENTIONS
+- Files: snake_case.dart
+- Classes: PascalCase
+- Variables/functions: camelCase
+- Enums: PascalCase
+- Routes: constants in route_names.dart
+- Season/episode labels: S1, S2, E01, E12
+
+14) DOWNLOAD DOMAIN RULES
+
+OUTPUT TYPES
+- Movie                  => single direct video file
+- Single episode         => single direct video file
+- Multi-episode          => .zip or folder
+- Entire season          => .zip or folder
+- Random multi-season    => .zip or folder
+
+FOLDER CONVENTION
+Downloads/CineLoad/{SeriesName}/S{season}/{EpisodeFile}
+
+Example:
+Downloads/CineLoad/Breaking Bad/S1/E01_Pilot.mkv
+
+ZIP CONVENTION
+{SeriesName}_S1E01-E04_S2E01-E05.zip
+
+FILE NAMING RULE
+E{episode_padded}_{title_sanitized}.{ext}
+- Episode number always 2-digit padded (E01, E12)
+- Spaces replaced with underscores
+- Invalid path characters stripped
+- Sanitized title max length enforced
+- Extension preserved from resolved source where possible
+
+15) CORE ENTITIES
+
+TITLE ENTITY
+- imdbId, title, type (movie/series), year
+- posterUrl, genres, rating, description
+
+MEDIA SOURCE ENTITY
+- sourceId, url, extension, quality, language
+- sizeBytes, serverName, subtitleTracks, isDownloadable
+
+EPISODE ENTITY
+- seriesId, seasonNumber, episodeNumber, title, duration
+- qualityOptions, languageOptions, sizeByQuality, sourceCandidates
+
+DOWNLOAD TASK ENTITY
+- taskId, groupId, title, posterUrl, type, status
+- progress, downloadedBytes, totalBytes
+- speedBytesPerSec, eta, outputMode, outputPath
+- seasonNumber?, episodeNumber?, batchSelectionSummary?
+
+16) PRESENTER RULES
+Each presenter must expose:
+- state
+- onInit()
+- onRetry()
+- onRefresh()
+- dispose()
+
+HOME PRESENTER
+- onSearchChanged(query)
+- onSearchSubmitted(query)
+- onCategoryTapped(category)
+- onOpenImdb()
+
+BROWSER PRESENTER
+- onPageStarted(url)
+- onPageFinished(url)
+- onUrlChanged(url)
+- onOpenPlayVersion()
+- onInterceptTitle(url)
+
+SERIES DOWNLOAD PRESENTER
+- onToggleSeason(season)
+- onToggleEpisode(season, episode)
+- onSelectAll()
+- onClearAll()
+- onQualityChanged(value)
+- onLanguageChanged(value)
+- onFormatChanged(value)
+- onConfirmDownload()
+
+DOWNLOADS PRESENTER
+- onPauseTask(taskId)
+- onResumeTask(taskId)
+- onCancelTask(taskId)
+- onOpenFile(taskId)
+- onExpandGroup(groupId)
+
+17) STATE RULES
+- All states are immutable and copyable.
+- Base state supports: isLoading, isRefreshing, errorMessage,
+  infoMessage, content, actionInProgress
+- Never store BuildContext in presenter/state.
+- Never emit partial mutable lists.
+- Dedicated view models for UI formatting.
+
+18) REPOSITORY RULES
+- Return domain-safe models only.
+- No widget imports.
+- No BuildContext.
+- No direct UI errors.
+- Map external failures to internal Failure types.
+
+Contracts: SearchRepository, BrowserRepository, MediaScanRepository,
+           DownloadRepository, HistoryRepository, SettingsRepository
+
+19) ADAPTER CONTRACTS
+
+BROWSER ADAPTER
+- loadUrl, goBack, reload, getCurrentUrl
+- openNewTab, injectJavaScript, observeNavigation
+
+DOWNLOAD ADAPTER
+- enqueue, pause, resume, cancel, retry
+- openFile, getTasks, observeUpdates
+
+FILESYSTEM ADAPTER
+- ensureAppDownloadRoot, ensureSeriesSeasonFolder
+- createBatchFolder, fileExists, moveFile, deleteFile
+
+ARCHIVE ADAPTER
+- createZip(files, outputPath)
+
+PERMISSIONS ADAPTER
+- requestStorageAccess
+- requestNotificationAccess
+- openSystemSettings
+
+20) RESPONSIVE LAYOUT RULES
+MOBILE  => Bottom nav, full-screen sheets, single-column lists
+TABLET  => Larger sheet widths, split panes where practical
+DESKTOP => Navigation rail, wider columns, resizable panels
+WEB     => Responsive shell, browser-safe downloads
+
+21) THEME RULES
+Dark cinematic theme.
+
+COLORS
+- background:  #0D0D0F
+- surface:     #141416
+- card:        #1C1C1F
+- accent:      #F5A623
+- primaryText: #F0F0F5
+- mutedText:   #8A8A9A
+- border:      #2A2A2E
+- success:     #34C759
+- error:       #FF4D4F
+
+TYPOGRAPHY
+- Headings: Outfit
+- Body/UI:  Inter
+
+RADIUS
+- cards:             12
+- sheet top corners: 20
+- buttons:           10-12
+- chips:             pill
+
+22) ERROR HANDLING RULES
+Standard states: loading, content, empty, error, actionError
+- Never show raw plugin exceptions to users.
+- Map failures to user-safe messages.
+- Log technical details separately.
+
+23) LOGGING RULES
+LOG: search submitted, url transformed, title intercepted,
+     media scan started/completed/failed,
+     download enqueued/paused/resumed/completed/failed,
+     zip creation started/completed/failed,
+     filesystem path created, unsupported platform fallback triggered
+
+NEVER LOG: private tokens, raw cookies, full sensitive headers
+
+24) TESTING RULES
+
+UNIT TESTS
+- presenters, selection summary builders, size calculators
+- filename sanitizers, folder path generators, zip naming builders
+
+WIDGET TESTS
+- search page, browser toolbar, quality selector
+- series selection sheet, active downloads list
+
+INTEGRATION TESTS
+- search -> IMDb browser
+- title intercept -> play page
+- scan -> movie selection -> download
+- scan -> series selection -> mixed batch download
+- history re-download flow
+
+25) CI RULES
+- format check
+- analyze check
+- test run
+- platform build smoke checks
+
+26) DEFINITION OF DONE
+A task is done only when:
+- architecture rule is respected
+- code is formatted and analyzer passes
+- loading/error/empty states exist
+- state edge cases are handled
+- platform behavior is considered
+- tests are added or updated
+- strings are not hardcoded across scattered files
+- no UI logic leaks into services
+- no service logic leaks into widgets
+
+27) MVP DELIVERY ORDER
+
+PHASE 1
+- app shell, theme, routing
+- home/search, IMDb browser
+- title intercept, play URL transform
+
+PHASE 2
+- media scan
+- movie quality/language selection
+- single file download
+- downloads page
+
+PHASE 3
+- series episode selection
+- full season selection + random multi-select
+- zip/folder mode + size calculation
+- grouped progress
+
+PHASE 4
+- history, settings
+- platform-specific polish
+- tests, desktop/web refinement
+
+28) IMPORTANT CONSTRAINTS
+- Feature code is plugin-agnostic at feature level.
+- Adapters isolate all platform differences.
+- Search, browse, scan, and download stay independently testable.
+- Single source of truth for theme, spacing, and file conventions.
+- No hardcoded storage paths in UI.
+- No duplicated filename/path generation logic.
+
+29) FILE CONVENTION SOURCE OF TRUTH
+One utility/service must own:
+- sanitized title generation
+- episode number padding
+- season folder naming
+- zip naming
+- app root path creation
+
+Do not duplicate this logic in any presenter or widget.
+
+30) SUGGESTED PACKAGE DIRECTION
+- background_downloader  => cross-platform background downloads
+- webview_flutter        => in-app browser (Android/iOS)
+- flutter_riverpod       => DI and state management
+- go_router              => routing
+- freezed                => immutable state/models
+- json_serializable      => JSON parsing
+- dio                    => HTTP client
+- path_provider          => filesystem root paths
+- permission_handler     => permissions
+- archive                => zip creation
+- shared_preferences     => light persistent settings
+- sqflite / isar         => download history persistence
+
+31) FINAL RULE
+If a feature is reused:        abstract it.
+If behavior is platform-specific: hide it behind an adapter.
+If logic affects downloads, file naming, progress, or batch rules:
+  one source of truth, no exceptions.

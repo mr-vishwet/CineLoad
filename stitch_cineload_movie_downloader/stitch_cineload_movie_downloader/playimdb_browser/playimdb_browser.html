@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0D0D0F;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1C1C1F;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#835500",
+                        "outline": "#9f8e7a",
+                        "on-primary-container": "#644000",
+                        "on-secondary-fixed-variant": "#45474b",
+                        "on-surface": "#e5e1e4",
+                        "on-tertiary-container": "#004d6a",
+                        "inverse-on-surface": "#303032",
+                        "surface-container-lowest": "#0e0e10",
+                        "surface-container-low": "#1b1b1d",
+                        "tertiary-container": "#3ac2ff",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "secondary-fixed-dim": "#c6c6cb",
+                        "primary": "#ffc880",
+                        "on-primary-fixed-variant": "#633f00",
+                        "on-primary-fixed": "#291800",
+                        "primary-fixed-dim": "#ffb955",
+                        "on-secondary": "#2e3034",
+                        "surface": "#131315",
+                        "inverse-surface": "#e5e1e4",
+                        "on-primary": "#452b00",
+                        "secondary-container": "#45474b",
+                        "on-error": "#690005",
+                        "primary-fixed": "#ffddb4",
+                        "surface-tint": "#ffb955",
+                        "primary-container": "#f5a623",
+                        "on-tertiary": "#00344a",
+                        "secondary": "#c6c6cb",
+                        "on-surface-variant": "#d7c3ae",
+                        "error": "#ffb4ab",
+                        "background": "#131315",
+                        "outline-variant": "#524534",
+                        "error-container": "#93000a",
+                        "surface-container": "#1f1f21",
+                        "tertiary-fixed": "#c4e7ff",
+                        "surface-dim": "#131315",
+                        "tertiary": "#9bd9ff",
+                        "surface-container-high": "#2a2a2c",
+                        "surface-variant": "#353437",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e5e1e4",
+                        "surface-container-highest": "#353437",
+                        "surface-bright": "#39393b",
+                        "tertiary-fixed-dim": "#7cd0ff",
+                        "on-secondary-container": "#b4b5ba",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-secondary-fixed": "#1a1c1f",
+                        "secondary-fixed": "#e2e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "8px",
+                        "gutter": "20px",
+                        "xl": "32px",
+                        "margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "h3": ["Outfit"],
+                        "h1": ["Outfit"],
+                        "h2": ["Outfit"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-dim text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- Top Navigation Anchor (Shared Component Execution) -->
+<header class="bg-[#0D0D0F] dark:bg-[#0D0D0F] flex justify-between items-center w-full px-6 py-4 fixed top-0 z-50 border-b border-white/5 shadow-lg shadow-black/40">
+<div class="text-xl font-black text-[#F5A623] tracking-tighter flex items-center gap-2 font-['Outfit']">
+<span class="material-symbols-outlined" data-icon="movie_filter">movie_filter</span>
+<span>CineLoad</span>
+</div>
+<div class="flex items-center gap-xl">
+<nav class="hidden md:flex gap-lg font-['Outfit'] text-lg font-bold tracking-tight">
+<span class="text-[#8A8A9A] hover:opacity-80 transition-opacity cursor-pointer">Search</span>
+<span class="text-[#8A8A9A] hover:opacity-80 transition-opacity cursor-pointer">Downloads</span>
+<span class="text-[#8A8A9A] hover:opacity-80 transition-opacity cursor-pointer">History</span>
+</nav>
+<div class="text-[#F5A623] cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+</div>
+</header>
+<!-- Browser Chrome Bar -->
+<div class="mt-[72px] bg-[#16161A] border-b border-white/5 px-margin py-xs flex items-center justify-between gap-md z-40 relative">
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-on-surface-variant hover:bg-white/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-white/5 text-on-surface-variant hover:bg-white/10">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="relative group">
+<div class="px-md py-base font-label-md text-primary-container border-b-2 border-primary-container">PlayIMDb</div>
+</div>
+<div class="px-md py-base font-label-md text-on-surface-variant hover:text-on-surface cursor-pointer">WatchList</div>
+</div>
+<div class="flex-grow max-w-xl mx-lg">
+<div class="bg-surface-container rounded-lg px-md py-xs flex items-center gap-sm border border-white/10 focus-within:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="lock">lock</span>
+<span class="font-body-sm text-on-surface-variant overflow-hidden text-ellipsis whitespace-nowrap">https://www.imdb.com/title/tt1517268/play</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="refresh">refresh</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Main WebView Content (IMDb Mockup) -->
+<main class="h-[calc(100vh-140px)] overflow-y-auto custom-scrollbar bg-[#000000]">
+<div class="relative w-full aspect-video md:aspect-[21/9]">
+<img class="w-full h-full object-cover brightness-75" data-alt="A cinematic wide-angle still from a high-budget sci-fi action movie featuring a sprawling futuristic metropolis at twilight. The scene is dominated by deep neon blues and electric oranges with dramatic volumetric lighting and atmospheric fog. Rain slicks the dark asphalt streets reflecting the glowing holographic advertisements. The composition feels grand and immersive, perfectly capturing a high-fidelity theatrical experience within a dark mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhFFppVnS7hZUm9V33_Yr9IJ6dW4jz1ekJBnSUdjjwPCk_lu0C1U0UC8VYlScrF3tjc2KuYb9ZIwyu7-80HzGJYSAdYH9aB9_UEykmYz1q2aUb1ovV91nI5nQhUx7xo8i_6QURi18Cll8H9a6qHyukWcUYwIq4q_IGWZ5zEg088SIRs3iyWaY8TX9vtkjOd_oXhTYIp0NHx3V2D-3mDtbtlyEhVgqk_I77BLYAH4rfgi_wHOzXxEA7XydJZK3__hYgO56phsFM1XDz"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#000000] via-transparent to-black/20"></div>
+<!-- Video Controls Overlay -->
+<div class="absolute bottom-margin left-margin right-margin flex flex-col gap-md">
+<div class="flex items-end justify-between">
+<div class="flex flex-col gap-xs">
+<h1 class="font-h1 text-white">Barbie (2023)</h1>
+<div class="flex items-center gap-sm">
+<span class="px-xs py-[2px] bg-[#F5A623] text-black font-label-sm rounded-sm">IMDb 6.9</span>
+<span class="text-on-surface-variant font-label-sm">PG-13 • 1h 54m • Comedy, Fantasy</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="bg-white/10 backdrop-blur-md px-lg py-sm rounded-full flex items-center gap-xs border border-white/20 hover:bg-white/20 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="font-label-md">Watchlist</span>
+</button>
+<button class="bg-primary-container text-on-primary-container px-xl py-sm rounded-full flex items-center gap-xs font-bold hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="play_arrow" data-weight="fill">play_arrow</span>
+<span class="font-label-md uppercase tracking-widest">Watch Now</span>
+</button>
+</div>
+</div>
+<div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full w-1/3 bg-primary-container"></div>
+</div>
+</div>
+</div>
+<section class="p-margin max-w-[1280px] mx-auto">
+<h2 class="font-h2 text-white mb-lg">Related to your interest</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-gutter">
+<!-- Movie Cards -->
+<div class="flex flex-col gap-xs group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden shadow-lg border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A moody theatrical movie poster featuring a dark, mysterious figure standing under a single streetlamp in a rain-drenched alleyway. The color palette is high-contrast with deep blacks and sharp highlights of amber light. The style is reminiscent of a neo-noir thriller, using soft shadows and high detail to evoke a premium cinematic atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT9LTAtXy48queidokFSOMBhFs9436fKdmCCFrDPOvtQ4gUxivzRhSSDbg2-aGpkiIgjG0bXhlSaTgM-w4B1Ygre2OwoPjST9uq_hJUE9W1RBcQbbni1vEn9ExciwYKSa-NFDOKW9igOfa-sbCrMqRc48Ilk3tkW7qnL8UnktxsYwVszGG1cmm1ASKaA3wgTbUUvayKMS6FBHLICV5itVTB2rVLfPZ2iRDS_hSkX_mYXOOdpcOPeCxRzRsfaqNH5Vsowkf3ArST9En"/>
+</div>
+<p class="font-label-md text-white group-hover:text-primary transition-colors">Oppenheimer</p>
+<p class="font-label-sm text-outline">2023 • Biography, Drama</p>
+</div>
+<div class="flex flex-col gap-xs group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden shadow-lg border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A visually stunning movie poster concept featuring an astronaut floating in a colorful cosmic nebula filled with swirling stardust and distant galaxies. The lighting is ethereal with vibrant purples, deep blacks, and brilliant orange flares. The aesthetic is epic and high-performance, tailored for a cinephile audience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0DQ_rTzlrjBAAB8GH7sR2krXNyBsPskVAqz1BL0DndnOFXwi3638Q6qUUIerZSzWMpmBnb0NekFKvuNkPczZ4FbomBBMHDIbnYMi5j76sbQQATfdE6TrxL2T-GRcZmZZhazLmxbMHDJVEmUX4S821LBFI_tk4-pNsfcf2fjpLjWdrWya8Hj6uqqfc2s2qFAISA5NpK1VLF5Z3k2kZf6VVVjtQHlRa3N9qrBrVep7-wK5BwQnkFIBC-edqvLCUd-vrhP19TexV0Agm"/>
+</div>
+<p class="font-label-md text-white group-hover:text-primary transition-colors">Interstellar</p>
+<p class="font-label-sm text-outline">2014 • Adventure, Sci-Fi</p>
+</div>
+<div class="flex flex-col gap-xs group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden shadow-lg border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A dramatic movie poster showing a professional movie camera rig on a dimly lit set. Soft blue and orange gels provide high-contrast rim lighting on the technical equipment. The background is a blurred studio environment, emphasizing a premium, behind-the-scenes filmmaking aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIZlw3O95jcaqaHMO2C9ZQm1IUBuiTL7pzbYok1Lb3z8wRVCjsF82bBm-By8yTvUKm3g5vSNHanFqQDoCuduhwUZyi0kyhZpkaUJPyoWtoSfF7Sal5tQ1mLxhUt44Be0DoQ9lhOgHb-ovIrgUx2loDubkTOAsWN5NCvFHq-b5YG_-IpnpQaZJScsjFMOQziYSwGj3hOTXzb2EJMmrUjq_KSkzUl-qi4ZbyoHBPYs-xv5_JQaeHp021c0rJ26U8akwoZRINpUGPJNxb"/>
+</div>
+<p class="font-label-md text-white group-hover:text-primary transition-colors">Babylon</p>
+<p class="font-label-sm text-outline">2022 • Comedy, Drama</p>
+</div>
+<!-- Add more cards as needed -->
+</div>
+</section>
+</main>
+<!-- Scanning Overlay -->
+<div class="fixed bottom-0 left-0 w-full z-[60] bg-[#1C1C1F] border-t border-[#F5A623] px-margin py-lg shadow-[0_-8px_32px_rgba(0,0,0,0.6)]">
+<div class="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between gap-lg">
+<div class="flex items-center gap-md">
+<div class="relative w-10 h-10 flex items-center justify-center">
+<div class="absolute inset-0 border-2 border-[#F5A623]/20 rounded-full"></div>
+<div class="absolute inset-0 border-2 border-t-[#F5A623] rounded-full animate-spin"></div>
+<span class="material-symbols-outlined text-[#F5A623] text-[18px]" data-icon="search">search</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-white tracking-wider">Scanning for downloadable media files...</span>
+<span class="font-label-sm text-outline">Found 4K Video Stream • Direct Link Ready</span>
+</div>
+</div>
+<div class="flex-grow max-w-md w-full px-lg hidden md:block">
+<div class="h-2 bg-surface rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-[#F5A623] to-[#FFD080] w-[65%] rounded-full shadow-[0_0_8px_#F5A623]"></div>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-lg py-sm rounded-full text-on-surface-variant font-label-md hover:bg-white/5 transition-colors">Cancel Scan</button>
+</div>
+</div>
+</div>
+<!-- Floating Download FAB -->
+<button class="fixed bottom-[110px] right-margin z-[70] bg-[#F5A623] text-[#000000] w-14 h-14 rounded-full flex items-center justify-center shadow-xl shadow-primary-container/20 hover:scale-105 active:scale-90 transition-all">
+<span class="material-symbols-outlined text-[28px]" data-icon="download">download</span>
+<div class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-6 h-6 rounded-full border-2 border-[#1C1C1F] flex items-center justify-center">3</div>
+</button>
+<!-- BottomNavBar (Hidden per instructions but structure provided for consistency) -->
+<footer class="hidden">
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-[#141416]/95 backdrop-blur-md border-t border-white/5 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<div class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60">
+<span class="material-symbols-outlined" data-icon="download_for_offline">download_for_offline</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Downloads</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">History</span>
+</div>
+</div>
+</footer>
+</body></html>

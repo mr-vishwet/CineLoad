@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Series Selection - Breaking Bad</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#d7c3ae",
+                        "on-secondary-container": "#b4b5ba",
+                        "surface-container": "#1f1f21",
+                        "surface-container-lowest": "#0e0e10",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "surface-variant": "#353437",
+                        "on-secondary-fixed": "#1a1c1f",
+                        "surface-container-low": "#1b1b1d",
+                        "surface-container-highest": "#353437",
+                        "background": "#0D0D0F",
+                        "tertiary": "#9bd9ff",
+                        "on-primary": "#452b00",
+                        "inverse-surface": "#e5e1e4",
+                        "primary": "#ffc880",
+                        "on-tertiary": "#00344a",
+                        "on-surface": "#e5e1e4",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#ffddb4",
+                        "outline": "#9f8e7a",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#7cd0ff",
+                        "tertiary-container": "#3ac2ff",
+                        "inverse-on-surface": "#303032",
+                        "surface-bright": "#39393b",
+                        "secondary": "#c6c6cb",
+                        "surface-dim": "#131315",
+                        "secondary-container": "#45474b",
+                        "primary-fixed-dim": "#ffb955",
+                        "primary-container": "#f5a623",
+                        "secondary-fixed": "#e2e2e7",
+                        "on-primary-fixed": "#291800",
+                        "on-background": "#e5e1e4",
+                        "on-secondary-fixed-variant": "#45474b",
+                        "surface-container-high": "#2a2a2c",
+                        "on-tertiary-fixed": "#001e2c",
+                        "error": "#ffb4ab",
+                        "outline-variant": "#524534",
+                        "tertiary-fixed": "#c4e7ff",
+                        "secondary-fixed-dim": "#c6c6cb",
+                        "on-primary-fixed-variant": "#633f00",
+                        "surface": "#141416",
+                        "on-secondary": "#2e3034",
+                        "inverse-primary": "#835500",
+                        "surface-tint": "#ffb955",
+                        "on-primary-container": "#644000",
+                        "on-tertiary-container": "#004d6a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "margin": "24px",
+                        "xs": "8px",
+                        "gutter": "20px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "display-lg": ["Outfit"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h2": ["Outfit"],
+                        "body-lg": ["Inter"],
+                        "h3": ["Outfit"],
+                        "h1": ["Outfit"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0D0D0F; }
+        ::-webkit-scrollbar-thumb { background: #1C1C1F; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<script>
+function updateDownloadFormat(format) {
+  const label = document.getElementById('format-label');
+  if (format === 'zip') {
+    label.textContent = 'as .zip';
+  } else {
+    label.textContent = 'as folder';
+  }
+}
+</script></head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-container/30">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full flex items-center px-6 py-4 justify-between bg-[#0D0D0F]/90 backdrop-blur-md z-50 border-b border-[#1C1C1F] shadow-xl shadow-black/50">
+<div class="flex items-center gap-4">
+<button class="hover:bg-[#1C1C1F] transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#F5A623]">arrow_back</span>
+</button>
+<h1 class="font-['Outfit'] tracking-tight font-bold text-xl text-on-surface">Series Selection</h1>
+</div>
+<button class="hover:bg-[#1C1C1F] transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#F5A623]">more_vert</span>
+</button>
+</nav>
+<main class="pt-24 pb-32 max-w-[1280px] mx-auto px-6">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row gap-xl items-start md:items-end mb-xl">
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-gradient-to-t from-primary-container to-transparent opacity-20 rounded-xl blur"></div>
+<img class="relative w-32 md:w-48 aspect-[2/3] object-cover rounded-xl border border-[#1C1C1F] shadow-2xl" data-alt="A gritty and dramatic cinematic poster for Breaking Bad, featuring a high-contrast portrait of a weathered man in a desert landscape. The visual style is premium and immersive, utilizing deep blacks and warm amber lighting consistent with a theatrical private screening room. The color palette is dominated by deep charcoal and vibrant orange accents, creating a high-fidelity and professional media collector aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlXkoWJf9FacQimDBSprLx_qNOs_HOSqk7V5FZ6ahi2z0CrSMXEQmd4DifIji-F-F07av4dGTelAW1rQk04WrdDJTR1jsBcrTBt_l7eg15I6l4U2kpHaeMKW4D8IWCzhDAH1NZBMHLVjcajF_3aVMSs8_TYk7TCYU1uprmSczetHMgymRdFKnz95_UNr9emx0ziHsvc91ctQrbEENVPCxE6I2jX7_VqvUT19ONJNZsUxvOkknsZNlw5TOlgK37VGUR042hvEhmRtPz"/>
+</div>
+<div class="flex-1 space-y-sm">
+<span class="text-primary-container font-h3 font-medium uppercase tracking-[0.2em] text-xs">Vince Gilligan Presents</span>
+<h2 class="font-h1 text-on-surface text-4xl md:text-5xl font-extrabold tracking-tight">Breaking Bad</h2>
+<div class="flex flex-wrap gap-md mt-md">
+<div class="relative min-w-[160px]">
+<label class="block text-[10px] font-bold text-on-secondary-container uppercase tracking-widest mb-1 ml-1">Select Quality</label>
+<div class="flex items-center justify-between bg-surface-container px-4 py-3 rounded-lg border border-[#1C1C1F] hover:border-primary-container/50 transition-all cursor-pointer group">
+<span class="font-body-md font-semibold">1080p (FHD)</span>
+<span class="material-symbols-outlined text-primary-container transition-transform group-hover:translate-y-0.5">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col justify-end">
+<div class="bg-surface-container/50 px-4 py-3 rounded-lg border border-[#1C1C1F] flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-secondary-container text-sm">storage</span>
+<span class="text-label-md text-on-secondary-container uppercase">Remaining: 142 GB</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Season Selection Tabs -->
+<section class="mb-xl">
+<div class="flex items-center gap-xs overflow-x-auto pb-4 no-scrollbar">
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-primary-container text-on-primary-fixed font-bold text-sm transition-all shadow-lg shadow-primary-container/20">Season 1</button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-surface-container text-on-secondary-container font-medium text-sm hover:bg-surface-container-high transition-all border border-[#1C1C1F]">Season 2</button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-surface-container text-on-secondary-container font-medium text-sm hover:bg-surface-container-high transition-all border border-[#1C1C1F]">Season 3</button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-surface-container text-on-secondary-container font-medium text-sm hover:bg-surface-container-high transition-all border border-[#1C1C1F]">Season 4</button>
+<button class="flex-shrink-0 px-6 py-3 rounded-full bg-surface-container text-on-secondary-container font-medium text-sm hover:bg-surface-container-high transition-all border border-[#1C1C1F]">Season 5</button>
+</div>
+</section>
+<!-- Episode List Section -->
+<section class="bg-surface-container/30 border border-[#1C1C1F] rounded-2xl overflow-hidden backdrop-blur-sm">
+<!-- Select All Toggle -->
+<div class="flex items-center justify-between px-6 py-4 border-b border-[#1C1C1F] bg-surface-container/50">
+<div class="flex items-center gap-md">
+<div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-on-primary-fixed text-sm font-bold">check</span>
+</div>
+<span class="font-h3 text-on-surface text-base">Select All Season 1</span>
+</div>
+<span class="text-label-md text-on-secondary-container uppercase">7 Episodes Total</span>
+</div>
+<!-- Episodes -->
+<div class="divide-y divide-[#1C1C1F]">
+<!-- Episode 1 -->
+<div class="group flex items-center gap-md p-6 hover:bg-[#1C1C1F]/50 transition-all cursor-pointer">
+<div class="w-6 h-6 rounded border-2 border-primary-container bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-sm font-bold">check</span>
+</div>
+<div class="w-24 h-14 rounded-lg overflow-hidden bg-background relative flex-shrink-0 border border-[#1C1C1F]">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A cinematic video frame still showing the iconic RV in the New Mexico desert at sunset. The lighting is golden and warm, contrasting with long dark shadows. The image has a professional, high-fidelity film quality with a wide cinematic aspect ratio, fitting perfectly into the theatrical CineLoad app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWF69X_9-Ss5EzlF-0r4eTXLWqLeUvazMY4iHDDF3mmbSUCZpf0WwRm56XduV6Bz2v9o_nmX8ROHyOtYW1l7_HaYVMIgw08m0d53736mBnWNR6tAWi6_vyDVeqUWdYbgcw1Tf0rF-bdaPH3G0A85vLkTBeC3uApvEDcYgqRTBp4U0-xyXyGhCBM7eNFpa0F5ZHFNhm3JtckDl-lIE5E2IKVmqfgV5nbjAQztWaQ7tqFbPo1WTijDbuKpXwf2Q4zTI5G7mthnpjK033"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white/50 text-xl">play_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-xs">
+<span class="text-primary-container font-bold text-xs uppercase">E01</span>
+<h4 class="font-h3 text-on-surface text-base">Pilot</h4>
+</div>
+<div class="flex items-center gap-md mt-1">
+<span class="text-body-sm text-on-secondary-container">48m</span>
+<span class="w-1 h-1 rounded-full bg-[#353437]"></span>
+<span class="text-body-sm text-on-secondary-container">2.1 GB</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-xs text-on-secondary-container">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="text-label-md">9.1</span>
+</div>
+</div>
+<!-- Episode 2 -->
+<div class="group flex items-center gap-md p-6 hover:bg-[#1C1C1F]/50 transition-all cursor-pointer">
+<div class="w-6 h-6 rounded border-2 border-primary-container bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-sm font-bold">check</span>
+</div>
+<div class="w-24 h-14 rounded-lg overflow-hidden bg-background relative flex-shrink-0 border border-[#1C1C1F]">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A close-up high-contrast still of chemistry glassware in a dark, dimly lit lab environment. The amber glowing liquid inside the beaker creates a warm light source that defines the edges of the equipment. The scene is immersive and high-performance, maintaining the dark cinematic theme of the CineLoad application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQLq4vgXYbHnKWdZ0QK0UOpDo33j58wb_4YOPklhMxV7kAoyhF3uzEyDyim0Bv3zkHvnC3t24VDqXZ3fCVvfy1IiaO8wgQOLRIGk88u7bCOX8wHo1ZYN_L-h_fJV2MR5UoGNklHBIWFo6xC7bGpDTID6qVtSPgJjB-ru0vQ-BSiXz3JTu-flf2gKD5gIfTMxbBvZdO2XSyJiqvN2n4tB04FGvlebui06lx3UvXoG_2Gyyqc2ZvBAY789IUqCjXEVSxqtjUi7rsiqN5"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-xs">
+<span class="text-primary-container font-bold text-xs uppercase">E02</span>
+<h4 class="font-h3 text-on-surface text-base">Cat's in the Bag...</h4>
+</div>
+<div class="flex items-center gap-md mt-1">
+<span class="text-body-sm text-on-secondary-container">48m</span>
+<span class="w-1 h-1 rounded-full bg-[#353437]"></span>
+<span class="text-body-sm text-on-secondary-container">2.1 GB</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-xs text-on-secondary-container">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="text-label-md">8.7</span>
+</div>
+</div>
+<!-- Episode 3 -->
+<div class="group flex items-center gap-md p-6 hover:bg-[#1C1C1F]/50 transition-all cursor-pointer">
+<div class="w-6 h-6 rounded border-2 border-primary-container bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-sm font-bold">check</span>
+</div>
+<div class="w-24 h-14 rounded-lg overflow-hidden bg-background relative flex-shrink-0 border border-[#1C1C1F]">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" data-alt="A dramatic low-angle shot of a suburban street under a cloudy, moody sky at dusk. The houses are silhouettes against a deep navy and orange sky, creating a cinematic theatrical atmosphere. The lighting is soft and ambient, emphasizing depth and tonal layering consistent with the premium modern UI design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGEcckiDyHM9oYr1t5m3ZsXbTGrVIRdv1JBzmWoSyxFQAB3JlgfzS_PrycV2b7lbFeQRQt4zPcE5k-J1A9NveMaP-J-fk4lWQOUSrHKDQE30gTz62BfS6jXswNfqZx1sM3puyKhE_gRHJaqTA3atT6d6VLfzUFtAU1yQS96NeQ2vzvrGXRoepY0tpTf4Fx0h1L-7Nrwycoy_ALp38Qch_OAGMCdktaMJhuto08VSfFPxBsBMvOHE-yzNcVw3UNQexkMAaK6vqUl2of"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-xs">
+<span class="text-primary-container font-bold text-xs uppercase">E03</span>
+<h4 class="font-h3 text-on-surface text-base">...And the Bag's in the River</h4>
+</div>
+<div class="flex items-center gap-md mt-1">
+<span class="text-body-sm text-on-secondary-container">48m</span>
+<span class="w-1 h-1 rounded-full bg-[#353437]"></span>
+<span class="text-body-sm text-on-secondary-container">2.1 GB</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-xs text-on-secondary-container">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="text-label-md">8.8</span>
+</div>
+</div>
+<!-- Unselected Episode Mockup -->
+<div class="group flex items-center gap-md p-6 hover:bg-[#1C1C1F]/50 transition-all cursor-pointer opacity-50">
+<div class="w-6 h-6 rounded border-2 border-[#353437] bg-transparent"></div>
+<div class="w-24 h-14 rounded-lg overflow-hidden bg-background relative flex-shrink-0 border border-[#1C1C1F]"></div>
+<div class="flex-1">
+<div class="flex items-center gap-xs">
+<span class="text-on-secondary-container font-bold text-xs uppercase">E04</span>
+<h4 class="font-h3 text-on-surface text-base">Cancer Man</h4>
+</div>
+<div class="flex items-center gap-md mt-1">
+<span class="text-body-sm text-on-secondary-container">48m</span>
+<span class="w-1 h-1 rounded-full bg-[#353437]"></span>
+<span class="text-body-sm text-on-secondary-container">2.1 GB</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Section (Asymmetric Layout) -->
+<section class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="md:col-span-2 bg-[#141416] p-lg rounded-2xl border border-[#1C1C1F] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-lg opacity-10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary-container text-6xl">download</span>
+</div>
+<h4 class="font-h3 text-on-surface mb-sm">Download Strategy</h4>
+<p class="text-body-sm text-on-secondary-container leading-relaxed">Your current selection will be downloaded using high-fidelity encoding. Ensure you have a stable high-speed connection for the best experience.</p>
+<div class="mt-md flex items-center gap-xs">
+<div class="h-1.5 flex-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-orange-400 w-[65%]"></div>
+</div>
+<span class="text-label-sm text-primary-container">6.3 GB of 142 GB</span>
+</div>
+</div>
+<div class="bg-primary-container/5 p-lg rounded-2xl border border-primary-container/20 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-primary-container text-4xl mb-xs">schedule</span>
+<span class="text-on-surface font-bold text-2xl font-h2">~14 min</span>
+<span class="text-label-md text-on-secondary-container uppercase tracking-wider">Est. Time</span>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Action Bar -->
+<section class="max-w-[1280px] mx-auto px-6 mb-xl">
+<h3 class="font-h3 text-on-surface mb-md">Download Format</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- ZIP Option -->
+<label class="relative flex flex-col p-lg bg-surface-container/30 border border-[#1C1C1F] rounded-2xl cursor-pointer hover:bg-[#1C1C1F]/50 transition-all group">
+<input checked="" class="peer hidden" name="download_format" onclick="updateDownloadFormat('zip')" type="radio" value="zip"/>
+<div class="absolute top-lg right-lg w-5 h-5 rounded-full border-2 border-outline peer-checked:border-primary-container peer-checked:bg-primary-container flex items-center justify-center transition-all">
+<div class="w-2 h-2 rounded-full bg-on-primary-fixed opacity-0 peer-checked:opacity-100"></div>
+</div>
+<div class="flex items-center gap-md mb-2">
+<span class="material-symbols-outlined text-on-secondary-container group-hover:text-primary-container transition-colors">folder_zip</span>
+<span class="font-h3 text-on-surface text-base">.zip Archive</span>
+</div>
+<p class="text-body-sm text-on-secondary-container">Convention: <code class="text-primary-container/70">SeriesName_S01.zip</code></p>
+<div class="absolute inset-0 border-2 border-primary-container/0 peer-checked:border-primary-container/50 rounded-2xl pointer-events-none transition-all"></div>
+</label>
+<!-- Folder Option -->
+<label class="relative flex flex-col p-lg bg-surface-container/30 border border-[#1C1C1F] rounded-2xl cursor-pointer hover:bg-[#1C1C1F]/50 transition-all group">
+<input class="peer hidden" name="download_format" onclick="updateDownloadFormat('folder')" type="radio" value="folder"/>
+<div class="absolute top-lg right-lg w-5 h-5 rounded-full border-2 border-outline peer-checked:border-primary-container peer-checked:bg-primary-container flex items-center justify-center transition-all">
+<div class="w-2 h-2 rounded-full bg-on-primary-fixed opacity-0 peer-checked:opacity-100"></div>
+</div>
+<div class="flex items-center gap-md mb-2">
+<span class="material-symbols-outlined text-on-secondary-container group-hover:text-primary-container transition-colors">folder_open</span>
+<span class="font-h3 text-on-surface text-base">Organized Folders</span>
+</div>
+<p class="text-body-sm text-on-secondary-container">Convention: <code class="text-primary-container/70">/Series Name/S01/E01_Title.extension</code></p>
+<div class="absolute inset-0 border-2 border-primary-container/0 peer-checked:border-primary-container/50 rounded-2xl pointer-events-none transition-all"></div>
+</label>
+</div>
+</section><footer class="fixed bottom-0 left-0 w-full z-50 flex flex-col items-center">
+<div class="w-full h-12 bg-gradient-to-t from-background to-transparent"></div>
+<div class="w-full bg-[#0D0D0F]/95 backdrop-blur-lg border-t border-[#1C1C1F] shadow-[0_-4px_20px_rgba(0,0,0,0.6)] px-6 py-5 pb-safe">
+<div class="max-w-[1280px] mx-auto flex items-center justify-between gap-xl">
+<div class="hidden md:block">
+<p class="text-label-md text-on-secondary-container uppercase tracking-widest">Selection Summary</p>
+<p class="text-on-surface font-bold">3 Episodes • 6.3 GB Total</p>
+</div>
+<button class="w-full md:w-auto bg-primary-container text-on-primary-fixed font-['Outfit'] font-extrabold text-lg px-xl py-4 rounded-xl flex items-center justify-center gap-md hover:brightness-110 active:scale-[0.98] transition-all shadow-lg shadow-primary-container/25"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download</span>
+<span>Download Selected (3 Episodes • 6.3 GB) <span id="format-label">as .zip</span></span></button>
+</div>
+</div>
+</footer>
+<!-- Bottom Navigation Shell (As per JSON hierarchy) -->
+<div class="hidden md:hidden fixed bottom-0 left-0 w-full z-[60] bg-[#0D0D0F]/95 backdrop-blur-lg flex justify-around items-center px-4 py-3 pb-safe border-t border-[#1C1C1F] shadow-[0_-4px_20px_rgba(0,0,0,0.6)] rounded-t-[24px]">
+<div class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60 hover:text-white transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60 hover:text-white transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">search</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#F5A623] scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">download_done</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Downloads</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60 hover:text-white transition-all active:scale-90 duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Profile</span>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CineLoad - Search &amp; Explore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0D0D0F;
+            color: #e5e1e4;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#835500",
+                      "outline": "#9f8e7a",
+                      "on-primary-container": "#644000",
+                      "on-secondary-fixed-variant": "#45474b",
+                      "on-surface": "#e5e1e4",
+                      "on-tertiary-container": "#004d6a",
+                      "inverse-on-surface": "#303032",
+                      "surface-container-lowest": "#0e0e10",
+                      "surface-container-low": "#1b1b1d",
+                      "tertiary-container": "#3ac2ff",
+                      "on-tertiary-fixed-variant": "#004c69",
+                      "secondary-fixed-dim": "#c6c6cb",
+                      "primary": "#ffc880",
+                      "on-primary-fixed-variant": "#633f00",
+                      "on-primary-fixed": "#291800",
+                      "primary-fixed-dim": "#ffb955",
+                      "on-secondary": "#2e3034",
+                      "surface": "#131315",
+                      "inverse-surface": "#e5e1e4",
+                      "on-primary": "#452b00",
+                      "secondary-container": "#45474b",
+                      "on-error": "#690005",
+                      "primary-fixed": "#ffddb4",
+                      "surface-tint": "#ffb955",
+                      "primary-container": "#f5a623",
+                      "on-tertiary": "#00344a",
+                      "secondary": "#c6c6cb",
+                      "on-surface-variant": "#d7c3ae",
+                      "error": "#ffb4ab",
+                      "background": "#131315",
+                      "outline-variant": "#524534",
+                      "error-container": "#93000a",
+                      "surface-container": "#1f1f21",
+                      "tertiary-fixed": "#c4e7ff",
+                      "surface-dim": "#131315",
+                      "tertiary": "#9bd9ff",
+                      "surface-container-high": "#2a2a2c",
+                      "surface-variant": "#353437",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#e5e1e4",
+                      "surface-container-highest": "#353437",
+                      "surface-bright": "#39393b",
+                      "tertiary-fixed-dim": "#7cd0ff",
+                      "on-secondary-container": "#b4b5ba",
+                      "on-tertiary-fixed": "#001e2c",
+                      "on-secondary-fixed": "#1a1c1f",
+                      "secondary-fixed": "#e2e2e7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "12px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "xs": "8px",
+                      "gutter": "20px",
+                      "xl": "32px",
+                      "margin": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Outfit"],
+                      "h3": ["Outfit"],
+                      "h1": ["Outfit"],
+                      "h2": ["Outfit"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "label-sm": ["11px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "h3": ["20px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "h1": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "h2": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#0D0D0F] min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#0D0D0F] dark:bg-[#0D0D0F] docked full-width top-0 border-b border-white/5 shadow-lg shadow-black/40 z-50 sticky">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="text-xl font-black text-[#F5A623] tracking-tighter flex items-center gap-2 font-['Outfit']">
+<span class="material-symbols-outlined text-[#F5A623]" data-icon="movie_filter">movie_filter</span>
+<span>CineLoad</span>
+</div>
+<button class="text-[#8A8A9A] hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto px-margin pt-xl space-y-xl">
+<!-- Hero Search Bar -->
+<section class="mx-xs md:mx-0">
+<div class="relative bg-[#1C1C1F] border-[1.5px] border-[#2A2A2E] rounded-[14px] flex items-center p-base overflow-hidden group focus-within:border-[#F5A623] transition-colors">
+<div class="pl-md flex items-center justify-center">
+<span class="material-symbols-outlined text-[#F5A623]" data-icon="search">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder-[#8A8A9A] px-md py-md" placeholder="Search movies, series, documentaries..." type="text"/>
+<button class="bg-[#F5A623] text-black w-12 h-12 rounded-[10px] flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined font-bold" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Quick Category Chips -->
+<section>
+<div class="flex overflow-x-auto gap-sm hide-scrollbar pb-xs">
+<div class="flex-none bg-[#F5A623]/10 border border-[#F5A623] rounded-full px-lg py-sm text-[#F5A623] font-label-md cursor-pointer">
+                    Movies
+                </div>
+<div class="flex-none bg-surface-container-high border border-white/5 rounded-full px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors cursor-pointer">
+                    Series
+                </div>
+<div class="flex-none bg-surface-container-high border border-white/5 rounded-full px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors cursor-pointer">
+                    Top Rated
+                </div>
+<div class="flex-none bg-surface-container-high border border-white/5 rounded-full px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors cursor-pointer">
+                    Trending
+                </div>
+<div class="flex-none bg-surface-container-high border border-white/5 rounded-full px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors cursor-pointer">
+                    Bollywood
+                </div>
+<div class="flex-none bg-surface-container-high border border-white/5 rounded-full px-lg py-sm text-on-surface-variant font-label-md hover:bg-surface-variant transition-colors cursor-pointer">
+                    Hollywood
+                </div>
+</div>
+</section>
+<!-- IMDb Explore Section -->
+<section class="space-y-md">
+<div class="flex justify-between items-end">
+<h2 class="font-h2 text-on-surface">Explore IMDb</h2>
+<a class="text-[#F5A623] font-label-md hover:underline flex items-center gap-xs" href="#">
+                    Open full site <span class="material-symbols-outlined text-[14px]" data-icon="arrow_right_alt">arrow_right_alt</span>
+</a>
+</div>
+<div class="relative group cursor-pointer overflow-hidden rounded-[16px] border border-white/5 shadow-2xl">
+<div class="aspect-[16/9] w-full">
+<img alt="IMDb Explore" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A cinematic wide-shot of a high-end modern theater's dark interior with glowing gold ambient lighting. The background displays a website interface showing movie posters and ratings on a massive screen, creating an immersive digital atmosphere. The lighting is low-key with rich ambers and deep blacks, reflecting a premium cinematic browsing experience in a sleek, high-fidelity media platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZMz_S86CA-SagLv4U5WspJzaTYlDegPOxHrGFmFeLKP3eXtRCvmbyWFDx-FyGRNkjyQu6P0Rlaupb8xioX0vIaDJaCkp3YPI7Aw_vW0jfnXySvaDrzie2EliQ3WZAwPL1pSO6aOn8KB6uYaRVamwJbR_SS19t24YF343PJqP5gn3BMeHAAcRAFMB6qEG381bH-xmc2o3HXMtqiJ-QViAgwze7ToFKBjWIDM7QNX1QUVjjDRsgaRpK5pWPvcj3t3bVJutE4DqJ7uEh"/>
+<!-- WebView Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-[#0D0D0F] via-transparent to-transparent"></div>
+<div class="absolute bottom-lg left-lg right-lg flex items-center justify-between">
+<div>
+<p class="font-h3 text-white mb-xs">Today's Top Picks</p>
+<p class="font-body-sm text-[#8A8A9A]">Curated by IMDb experts for you</p>
+</div>
+<div class="bg-black/60 backdrop-blur-md px-md py-sm rounded-lg border border-white/10 flex items-center gap-xs">
+<span class="material-symbols-outlined text-[#F5A623] text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-white font-label-md">8.4 / 10</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Section (Bento Style Glimpse) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 bg-surface-container rounded-xl p-lg flex flex-col justify-between border border-white/5 hover:border-[#F5A623]/30 transition-colors">
+<div class="space-y-sm">
+<span class="text-[#F5A623] font-label-sm uppercase tracking-widest">Trending Now</span>
+<h3 class="font-h1 text-white leading-tight">Master the Cinema<br/>Experience.</h3>
+<p class="text-[#8A8A9A] font-body-md max-w-md">Discover ultra-high-definition downloads with lossless audio for your private screening room.</p>
+</div>
+<div class="mt-xl">
+<button class="bg-[#F5A623] text-black px-xl py-md rounded-full font-label-md flex items-center gap-sm active:scale-95 transition-transform">
+                        Explore Collection <span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl overflow-hidden border border-white/5 relative aspect-square md:aspect-auto">
+<img alt="Cinematic Detail" class="w-full h-full object-cover opacity-50" data-alt="A macro close-up of a high-tech cinema projector lens in a dark studio, with neon amber reflections glinting off the glass. The background is a velvety deep charcoal black, emphasizing the premium and technical nature of media collection. The lighting is dramatic and cinematic, using cold rim lights and warm center glows to suggest high-fidelity performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFGw-iW7V4i6Cwkw2LwPYokSEzb-Ls1d453WFp8qz_mZUwtsSMywpInhlyWSzRmP_pZfcpRfr8I2ybPEG2TBCsXIOW1wv2sqiEm6oXZdAxgGm7BKZ96IK12gYcDS5q11XKBj4YXLL-ri8XjpnEBP8aMzVOlOYZWtFZLtymQMGrBw7I2bsUKHGkRR1I_AeUtwG9IkjWvzQx3SO5sNhixEzbV-jk4i8RGq9e4yUGZc1M3KP-aQuOMi7lYHHlq2xBWDirJPIrAJmUh_eB"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent p-lg flex flex-col justify-end">
+<p class="font-label-md text-[#F5A623]">4K UHD</p>
+<p class="font-h3 text-white">Visual Fidelity</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-[#141416]/95 backdrop-blur-md dark:bg-[#141416]/95 rounded-t-xl border-t border-white/5 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<!-- Search Active -->
+<a class="flex flex-col items-center justify-center text-[#F5A623] transition-colors duration-300 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Search</span>
+</a>
+<!-- Downloads Inactive -->
+<a class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60 hover:opacity-100 transition-opacity hover:text-white active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="download_for_offline">download_for_offline</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">Downloads</span>
+</a>
+<!-- History Inactive -->
+<a class="flex flex-col items-center justify-center text-[#8A8A9A] opacity-60 hover:opacity-100 transition-opacity hover:text-white active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="font-['Outfit'] text-[10px] font-medium uppercase tracking-widest">History</span>
+</a>
+</nav>
+</body></html>
